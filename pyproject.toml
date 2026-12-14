@@ -1,0 +1,104 @@
+[project]
+name = "textile-needle"
+version = "0.1.0"
+description = "Needle • The Sharp, Minimal Developer SDK for Textile Yarns and Agents"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "themazyworlds", email = "meerahemant9086@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "landlockpy>=0.2.1",
+    "orjson>=3.10.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "needle"
+
+[dependency-groups]
+dev = [
+    "import-linter[ui]>=2.17",
+    "pydantic>=2.0.0",
+    "pyright>=1.1.414",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "refurb>=2.3.1",
+    "ruff>=0.16.8",
+]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+include = ["src", "tests"]
+extraPaths = ["src"]
+pythonVersion = "3.14"
+pythonPlatform = "Linux"
+
+[tool.refurb]
+enable_all = true
+python_version = "3.14"
+ignore = ["FURB120"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # Pyflakes (unused imports & undefined names)
+    "I",      # isort
+    "UP",     # pyupgrade (modern Python syntax)
+    "BLE",    # blind-except
+    "S",      # flake8-bandit (security checks)
+    "PL",     # Pylint
+    "SIM",    # flake8-simplify
+    "ERA",    # eradicate (commented-out dead code)
+    "ARG",    # flake8-unused-arguments
+    "PIE",    # flake8-pie
+    "C901",   # mccabe cyclomatic complexity
+    "N",      # pep8-naming
+    "A",      # flake8-builtins (prevents shadowing built-in names)
+    "FURB",   # Refurb (modernizing & idiomatic Python)
+    "B",      # flake8-bugbear (likely bugs & design problems)
+    "RUF",    # Ruff-specific rules (modern idioms & subtle edge cases)
+    "PTH",    # flake8-use-pathlib (replaces os.path with modern pathlib)
+    "RET",    # flake8-return (cleaner, consistent return statements)
+    "PERF",   # Perflint (performance anti-patterns)
+    "C4",     # flake8-comprehensions (cleaner list/set/dict comprehensions)
+    "DTZ",    # flake8-datetimez (prevents naive datetime timezone bugs)
+    "FLY",    # flynt (f-string conversions)
+    "PGH",    # pygrep-hooks
+]
+ignore = [
+    "S603",    # subprocess-without-shell-equals-true
+    "PLR0913", # too-many-arguments
+    "PLR0917", # too-many-positional
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/needle/roots.py" = [
+    "S108",
+]
+"src/needle/schema.py" = [
+    "C901",
+    "PLR0911",
+    "PLR0912",
+]
+"tests/**" = [
+    "S101",
+    "S108",
+    "ARG",
+    "PLC0415",
+    "PLR2004",
+    "PLR0913",
+    "PLR0915",
+    "E501",
+]
